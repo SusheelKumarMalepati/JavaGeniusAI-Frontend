@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { Code2, Search, Bug, Sparkles, Menu, X, HelpCircle } from 'lucide-react';
+import { Code2, Search, Bug, Sparkles, Menu, X, HelpCircle, User } from 'lucide-react';
 import ProjectGenerator from './modules/ProjectGenerator';
 import CodeAnalyzer from './modules/CodeAnalyzer';
 import ErrorResolver from './modules/ErrorResolver';
 import HelpModal from './components/HelpModal';
+import Footer from './components/Footer';
 import './index.css';
 
 type Tab = 'generator' | 'analyzer' | 'debugger';
@@ -85,6 +86,15 @@ function App() {
         {/* Footer / User Area */}
         <div className="p-4 border-t border-border/50 bg-black/20">
           <div className="flex flex-col gap-2">
+            <a
+              href="https://susheelmalepati-portfolio.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-2 rounded-lg text-body hover:text-white hover:bg-white/5 transition-colors text-sm"
+            >
+              <User className="w-4 h-4" />
+              About Developer
+            </a>
             <button
               onClick={() => setIsHelpModalOpen(true)}
               className="flex items-center gap-3 px-4 py-2 rounded-lg text-body hover:text-white hover:bg-white/5 transition-colors text-sm"
@@ -108,10 +118,13 @@ function App() {
       {/* Main Content Area */}
       <main className="flex-1 relative overflow-hidden flex flex-col min-w-0">
         <div className="flex-1 overflow-y-auto scroll-smooth">
-          <div className="min-h-full">
-            {activeTab === 'generator' && <ProjectGenerator />}
-            {activeTab === 'analyzer' && <CodeAnalyzer />}
-            {activeTab === 'debugger' && <ErrorResolver />}
+          <div className="min-h-full flex flex-col">
+            <div className="flex-1">
+              {activeTab === 'generator' && <ProjectGenerator />}
+              {activeTab === 'analyzer' && <CodeAnalyzer />}
+              {activeTab === 'debugger' && <ErrorResolver />}
+            </div>
+            <Footer />
           </div>
         </div>
       </main>
