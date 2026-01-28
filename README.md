@@ -1,4 +1,4 @@
-# JavaGenius AI - Frontend
+git# JavaGenius AI - Frontend
 
 The frontend for JavaGenius AI, a comprehensive AI-powered development platform designed to accelerate Java and Spring Boot application development. Built with React, Vite, and tailwindCSS.
 
